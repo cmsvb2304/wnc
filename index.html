@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anxiety Practice Quizzes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, kind staff-training tool; clear, never clinical
+   IDEA: a botanical apothecary card, layered like soil strata (layer 1 → 3)
+   PICTURE: the quiz picker itself, three stacked layer cards with strata drawings
+   COLOUR and TYPE: white ground, deep moss green, lotus blue accent; Fraunces + Inter
+   LAYOUT: one calm column, max 760px, the quiz card is the centre of the screen */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#15201a,#e8efe9);--soft:light-dark(#5b6b61,#9fb2a5);--moss:light-dark(#234a36,#8fc4a4);--mossbg:light-dark(#eaf2ec,#17291f);--lotus:light-dark(#4250c4,#9aa6ff);--line:light-dark(#d9e2dc,#2a3d31);--ok:light-dark(#1f7a4a,#6fd19a);--okbg:light-dark(#e3f5ea,#163524);--no:light-dark(#b03a2e,#ff8f84);--nobg:light-dark(#fbe9e6,#3a1e1b);--card:light-dark(#ffffff,#13221a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lotus);outline-offset:2px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--moss);background:var(--moss);color:var(--bg);font-weight:600}
+.btn.ghost{background:transparent;color:var(--moss)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--mossbg);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:clamp(28px,5vw,56px)}
+.brand{font-size:14px;color:var(--moss);font-weight:600;margin:0 0 10px}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top p{color:var(--soft);max-width:60ch;margin:12px 0 0}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+</style>
+<header class="top"><div class="wrap">
+  <p class="brand">When Nature Calls · staff practice</p>
+  <h1 id="pageTitle">Anxiety practice quizzes</h1>
+  <p id="pageIntro">Pick a layer and test what you know about the products in our Anxiety category. Each quiz has 10 questions and you see your score at the end.</p>
+  <p class="note">Example quizzes, drafted from the product glossary. Not yet reviewed: check anything you are unsure of with a senior team member.</p>
+</div></header>
+
+<style>
+.pick{display:grid;gap:16px;margin-top:8px}
+.layer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;text-align:left;width:100%;padding:20px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);transition:border-color .2s,transform .2s}
+.layer:hover{border-color:var(--moss);transform:translateY(-2px)}
+.layer svg{width:96px;height:80px}
+.layer h2{font-size:24px}
+.layer .tag{font-size:14px;color:var(--moss);font-weight:600}
+.layer p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.layer .best{display:inline-block;margin-top:8px;font-size:13px;color:var(--lotus);font-weight:600}
+@media(max-width:600px){.layer{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px}.layer svg{width:64px;height:54px}}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 24px}
+.bar i{display:block;height:100%;background:var(--moss);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.q{font-size:clamp(22px,4vw,28px);margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{width:100%;text-align:left;min-height:52px;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;line-height:1.4}
+.opt:not([disabled]):hover{border-color:var(--moss)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--mossbg);border-left:4px solid var(--moss)}
+.fb b{display:block;margin-bottom:4px}
+.fb.wrong{border-left-color:var(--no)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;justify-content:space-between;align-items:center}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;padding:0}
+.score{text-align:center;padding:28px 16px;border-radius:20px;background:var(--mossbg);margin-bottom:24px}
+.score .big{font-family:Fraunces,Georgia,serif;font-size:clamp(56px,14vw,88px);line-height:1;color:var(--moss)}
+.score p{margin:10px 0 0;color:var(--soft)}
+.review{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.review li{padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px}
+.review .rq{font-weight:600;margin-bottom:4px}
+.review .y{color:var(--no)}.review .c{color:var(--ok)}
+</style>
+
+<script>
+{
+const QUIZZES = [
+{ id:"layer-1", tag:"Layer 1", title:"The basics", sub:"What each product is for and how to take it.", qs:[
+ {q:"A guest is new to kanna and buys the Ka Kanna tincture. How many drops do we suggest they start with?", a:["About 8 to 10 drops under the tongue","About 20 drops under the tongue","A full dropper in a drink","About 60 drops spread over the day"], e:"The usual serving is about 20 drops, but new users start lower with 8 to 10. The maximum is about 60 drops in 24 hours."},
+ {q:"What is the most Ka Kanna chews someone should take in 24 hours?", a:["3 chews","1 chew","5 chews","There is no maximum"], e:"Start with one chew, or half. The maximum is 3 chews in 24 hours. Each chew has 30 mg of kanna extract."},
+ {q:"How do you take the Apih Calm Blend capsules?", a:["1 to 2 capsules a day, after a meal","1 capsule on an empty stomach","2 capsules right before bed, no food","4 capsules spread over the day"], e:"The Calm Blend is 1 to 2 capsules a day after a meal. A tub has 60 capsules."},
+ {q:"How is the Enecta CBNight tincture used?", a:["1 ml under the tongue, 30 minutes before bed, after shaking the bottle","A few drops in the morning coffee","Rubbed on the wrists before sleep","1 capsule with dinner"], e:"Shake first, then 1 ml under the tongue about 30 minutes before bed."},
+ {q:"What is the dose on the Augment Life Ashwagandha capsules (200 mg)?", a:["1 capsule twice a day","1 capsule once a week","3 capsules at once","Half a capsule a day"], e:"1 capsule twice daily. A pack has 60 capsules, so about a month."},
+ {q:"How are the When Nature Calls Blue Lotus leaves usually used?", a:["One whole flower brewed as a tea, for occasional, often evening use","Smoked every morning for energy","As a daily capsule with breakfast","Dissolved under the tongue as a powder"], e:"One whole flower as tea, or a small portion for ritual. It is better for occasional use than every day."},
+ {q:"When should the Brain Feed Tyrosine capsule be taken?", a:["On an empty stomach","Only with a big meal","Right before sleeping","Mixed into a hot drink"], e:"1 capsule on an empty stomach. Each capsule has 800 mg of tyrosine."},
+ {q:"The Bliss and Rest kanna extract powders come with a micro-scoop. Roughly how many servings are in one jar?", a:["About 40 servings of 25 mg","About 4 servings of 250 mg","About 100 servings of 10 mg","One single serving"], e:"The jar holds 1 g of extract, which is about 40 servings of 25 mg, measured with the micro-scoop."},
+ {q:"How long does a pack of the Organic Ashwagandha capsules last at the suggested dose?", a:["About a month","About a week","About three months","About a year"], e:"There are 30 capsules and the suggested dose is 1 a day, so about a month."},
+ {q:"What is the suggested daily amount for the WNC Kanna Relax capsules?", a:["2 capsules a day, up to 4","1 capsule a week","6 capsules at once","Half a capsule a day"], e:"The listing says 2 capsules a day, up to 4."}
+]},
+{ id:"layer-2", tag:"Layer 2", title:"Brain and body", sub:"Light science on how the ingredients work.", qs:[
+ {q:"Kanna's best-known alkaloid, mesembrine, is thought to work on which messenger in the brain?", a:["Serotonin","Insulin","Adrenaline only","Melatonin"], e:"Mesembrine is thought to influence serotonin, mainly by slowing its reuptake. That is the same system many antidepressants work on."},
+ {q:"Why do all our kanna products say: not with MAOIs, SSRIs or SNRIs?", a:["Those medicines also act on serotonin, so combining them could push it too far","Kanna stops those medicines from being absorbed at all","Kanna makes those medicines taste bitter","It is only a legal rule with no body reason"], e:"Kanna and these antidepressants both raise serotonin activity. Together that can be too much, so we never combine them and we always ask about medication first."},
+ {q:"The Augment Life ashwagandha says '5% withanolides'. What does that tell you?", a:["The extract is standardised to a measured amount of ashwagandha's active compounds","It contains 5% alcohol","Only 5% of the capsule is ashwagandha","It works 5% faster than other brands"], e:"Withanolides are the compounds most linked to ashwagandha's effects. '5%' means the extract is standardised, so each capsule has a consistent amount."},
+ {q:"Why is ashwagandha a caution for someone with an overactive thyroid (hyperthyroidism)?", a:["Ashwagandha may raise thyroid hormone levels","Ashwagandha contains iodine","Ashwagandha blocks vitamin C","It only matters for people under 18"], e:"Ashwagandha can influence thyroid hormones. That is why the listing warns about hyperthyroidism and thyroid medication."},
+ {q:"Tyrosine is an amino acid. What does the body use it to make?", a:["Dopamine and noradrenaline","Collagen and keratin","Melatonin only","Stomach acid"], e:"Tyrosine is a building block for dopamine and noradrenaline, messengers linked to focus, drive and how we handle pressure."},
+ {q:"The Enecta CBNight contains melatonin. What does melatonin do?", a:["It is the hormone that signals to the body that it is night","It is a strong sedative that knocks you out","It is a vitamin that gives energy","It is the active compound in hemp"], e:"Melatonin is the body's own 'it is getting dark' signal for the sleep-wake rhythm. CBNight has a small amount: 0.3 mg per ml."},
+ {q:"The Apih Calm Blend uses magnesium bisglycinate. What is that?", a:["Magnesium bound to the amino acid glycine, a gentle, well-absorbed form","A synthetic sleeping pill","Magnesium mixed with sugar","A type of ashwagandha"], e:"Bisglycinate means the magnesium is bound to glycine. This form is known for being gentle on the stomach and well absorbed."},
+ {q:"Blue lotus contains aporphine and nuciferine. Why do we check for dopamine-affecting or psychiatric medication?", a:["These compounds are thought to interact with the dopamine system","They make the tea caffeinated","They are the same as THC","They only affect the skin"], e:"Aporphine and nuciferine are thought to act on dopamine pathways. That is why anyone on psychiatric or dopamine medication needs professional guidance first."},
+ {q:"Why do we ask about medication and the liver before selling CBD oil?", a:["CBD is broken down by the same liver enzymes as many medicines, so it can change how they work","CBD makes medication taste different","CBD contains a lot of alcohol","CBD is only safe with medication"], e:"The liver uses the same enzyme system for CBD and many medicines. CBD can slow how fast some medicines are cleared."},
+ {q:"L-theanine is in the WNC Kanna Relax blend. Where is it naturally found?", a:["In tea leaves","In mushrooms only","In cacao shells","In seawater"], e:"L-theanine is an amino acid found in tea, especially green tea. It is often linked to a calm but alert feeling."}
+]},
+{ id:"layer-3", tag:"Layer 3", title:"Tell apart and ask well", sub:"Choosing between products and asking good questions.", qs:[
+ {q:"A guest says they are on an SSRI and asks for something with kanna for their nerves. What do you do?", a:["Don't offer any kanna product; explain it does not mix with their medication and suggest they check with their doctor","Offer the chews because they are a low dose","Offer half a chew and say it is probably fine","Sell the tincture but tell them to take fewer drops"], e:"All our kanna products say: not with MAOIs, SSRIs, SNRIs or CNS depressants. There is no 'small dose' exception."},
+ {q:"Before suggesting kanna or ashwagandha, which question comes first?", a:["\"Are you taking any medication at the moment?\"","\"How stressed are you on a scale of 1 to 10?\"","\"Do you prefer chocolate or tea?\"","\"Have you seen our new products?\""], e:"Medication is the safety question for almost every product in this category. Ask it before you talk about benefits."},
+ {q:"Which of these products contains melatonin?", a:["Enecta CBNight","Apih Calm Blend","Medicine Magic Saffron tincture","Ka Kanna chews"], e:"Enecta CBNight is an evening hemp tincture with 0.3 mg melatonin per ml. It is THC-free."},
+ {q:"Which product also contains ashwagandha, even though it is not in the name?", a:["Apih Calm Blend","Ka Kanna tincture","Medicine Magic Blue Lotus tincture","Enecta CBNight"], e:"The Calm Blend has magnesium, ashwagandha, vitamin C and lavender. So thyroid, liver and medication questions apply to it too. The WNC Kanna Relax capsules also contain ashwagandha."},
+ {q:"What is the main difference between the Bliss kanna extract powder and the Ka Kanna chews?", a:["The powder is a pure extract measured with a scoop for experienced users; the chew is a ready-measured 30 mg dose","The powder has no kanna in it","The chews are only for sleep","They are the same product in different colours"], e:"The extract powder is for experienced users and is handled by a trained team member. The chews are pre-measured and you start with half or one."},
+ {q:"Which is approved language for blue lotus?", a:["\"This is often chosen for ritual or evening use.\"","\"It will give you visions.\"","\"It's a natural hallucinogen.\"","\"It cures anxiety.\""], e:"Avoid calling blue lotus hallucinogenic, promising visions or euphoria, or making big claims. Experiences are usually subtle."},
+ {q:"A guest is not on medication and wants a gentle evening ritual, nothing strong. Which fits best?", a:["The WNC Blue Lotus leaves, brewed as an occasional tea","The Rest kanna extract powder","The microdosing truffles","Brain Feed Tyrosine capsules"], e:"Blue lotus tea fits a calm, occasional evening ritual. The grounding question: \"What kind of space or feeling are you hoping to create with this?\""},
+ {q:"A guest asks about the microdosing truffles for anxiety. What do you do?", a:["Introduce them to a trained team member; don't pitch it from the floor","Explain the dose yourself and sell a pack","Tell them it works for everyone","Recommend combining it with kanna"], e:"Psilocybin products are for trained staff only. Your job is a warm hand-over, not advice."},
+ {q:"A guest asks about the Asa Hojicha, but the glossary says NEEDS REVIEW. What is the best move?", a:["Read the label with them and refer to a senior team member before describing effects","Guess the ingredients from the name","Tell them it is the same as matcha","Say it has no side effects"], e:"When the info is not confirmed, don't fill the gap yourself. Check the label, offer a taste if there is one, and ask a senior team member."},
+ {q:"A guest who is pregnant asks for something calming. What is the right approach?", a:["Explain that most products here are not for pregnancy without professional advice, and suggest they check with their midwife or doctor","Offer the CBD gum because it is gentle","Offer blue lotus tea because it is a tea","Offer the kanna chews at half a dose"], e:"Kanna, blue lotus, ashwagandha, saffron and most others list pregnancy as a reason to consult a professional first. Kind, clear and no sale."}
+]}
+];
+
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const getBest = id => { try { return localStorage.getItem('wnc-best-' + id); } catch (e) { return null; } };
+const setBest = (id, n) => { try { const b = +getBest(id) || 0; if (n > b) localStorage.setItem('wnc-best-' + id, n); } catch (e) {} };
+
+const strata = n => {
+  const cols = ['var(--moss)', 'var(--lotus)', 'var(--ok)'];
+  let s = '<svg viewBox="0 0 96 80" aria-hidden="true">';
+  for (let i = 0; i < 3; i++) {
+    const on = i < n, y = 8 + i * 24;
+    s += `<rect x="4" y="${y}" width="88" height="18" rx="9" fill="${on ? cols[i] : 'var(--line)'}" opacity="${on ? 1 - i * .12 : .7}"/>`;
+  }
+  return s + '</svg>';
+};
+
+let state = null;
+
+function home() {
+  state = null;
+  app.innerHTML = '<div class="pick">' + QUIZZES.map((z, i) => {
+    const b = getBest(z.id);
+    return `<button class="layer" data-i="${i}">${strata(i + 1)}<span><span class="tag">${z.tag} · ${z.qs.length} questions</span><h2>${z.title}</h2><p>${z.sub}</p>${b !== null ? `<span class="best">Your best: ${b} / ${z.qs.length}</span>` : ''}</span></button>`;
+  }).join('') + '</div>';
+  app.querySelectorAll('.layer').forEach(b => b.addEventListener('click', () => start(+b.dataset.i)));
+}
+
+function start(i) {
+  const z = QUIZZES[i];
+  state = { z, i, n: 0, score: 0, answers: [], qs: z.qs.map(q => ({ ...q, opts: shuffle(q.a.map((t, k) => ({ t, right: k === 0 }))) })) };
+  question();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function question() {
+  const { z, n, qs } = state, q = qs[n];
+  app.innerHTML = `<div class="meta"><span>${z.tag}: ${z.title}</span><span>Question ${n + 1} of ${qs.length}</span></div>
+  <div class="bar"><i style="width:${(n / qs.length) * 100}%"></i></div>
+  <h2 class="q">${esc(q.q)}</h2>
+  <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>
+  <div id="fb"></div>
+  <div class="row"><button class="link" id="quit">Back to all quizzes</button><span></span></div>`;
+  app.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => answer(+b.dataset.k)));
+  document.getElementById('quit').addEventListener('click', home);
+}
+
+function answer(k) {
+  const q = state.qs[state.n], pick = q.opts[k], good = pick.right;
+  if (good) state.score++;
+  state.answers.push({ q: q.q, yours: pick.t, right: q.a[0], good });
+  app.querySelectorAll('.opt').forEach((b, j) => {
+    b.disabled = true;
+    if (q.opts[j].right) b.classList.add('ok');
+    else if (j === k) b.classList.add('no');
+  });
+  const last = state.n === state.qs.length - 1;
+  document.getElementById('fb').innerHTML = `<div class="fb ${good ? '' : 'wrong'}"><b>${good ? 'Correct!' : 'Not quite.'}</b>${esc(q.e)}</div>`;
+  const row = app.querySelector('.row span');
+  row.innerHTML = `<button class="btn" id="next">${last ? 'See my score' : 'Next question'}</button>`;
+  const nx = document.getElementById('next');
+  nx.focus();
+  nx.addEventListener('click', () => { if (last) result(); else { state.n++; question(); } });
+}
+
+function result() {
+  const { z, score, qs, answers, i } = state, pct = score / qs.length;
+  setBest(z.id, score);
+  const msg = pct === 1 ? 'Perfect score. You know this layer well.' : pct >= .7 ? 'Well done. Have a look at the ones you missed below.' : pct >= .4 ? 'Good start. Read through the answers and try again.' : 'Worth another go. The explanations below will help.';
+  app.innerHTML = `<div class="score"><div class="meta" style="justify-content:center">${z.tag}: ${z.title}</div><div class="big">${score} / ${qs.length}</div><p>${msg}</p></div>
+  <div class="row" style="margin:0 0 24px"><button class="btn" id="again">Try again</button><button class="btn ghost" id="menu">Choose another quiz</button></div>
+  <h3 style="font-size:22px;margin-bottom:12px">Your answers</h3>
+  <ol class="review">${answers.map(a => `<li><div class="rq">${esc(a.q)}</div>${a.good ? `<div class="c">✓ ${esc(a.yours)}</div>` : `<div class="y">✗ You chose: ${esc(a.yours)}</div><div class="c">✓ Correct: ${esc(a.right)}</div>`}</li>`).join('')}</ol>`;
+  document.getElementById('again').addEventListener('click', () => start(i));
+  document.getElementById('menu').addEventListener('click', home);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+home();
+}
+</script>
+</body>
+</html>
